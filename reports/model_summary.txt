@@ -1,0 +1,23 @@
+
+    # Salary Prediction Model Summary
+    
+    ## Model Performance
+    - R² Score: 0.9954
+    - RMSE: $98782.87
+    - Baseline (Intercept): $-24854084.25
+    
+    ## Top 5 Positive Skill Impacts
+    - javascript: +$-16644.03
+- powerbi: +$-15405.36
+- aws: +$-14657.02
+- azure: +$9598.53
+- tableau: +$-8877.60
+
+## Experience Impact
+- exp_bin_10+ years: $19027.22
+- exp_bin_3-5 years: $18524.30
+- exp_bin_6-10 years: $10394.62
+
+## Top Industry Impacts
+- S: $8340.17
+- M: $7484.35

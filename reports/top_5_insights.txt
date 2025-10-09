@@ -1,0 +1,11 @@
+# Top 5 Insights from Skill-Salary Analysis
+
+1. The salary prediction model explains 99.5% of salary variation based on skills, experience, and industry factors.
+
+2. Javascript is the highest-value skill, associated with a $-16644.03 salary increase, all else being equal.
+
+3. Experience significantly impacts salary: exp_bin_10+ years is associated with a $19027.22 premium.
+
+4. The S industry offers the highest salary premium at $8340.17 above baseline.
+
+5. The highest-paying skill combination is Python + Sql, with an average salary of $383571.37, found in 131 profiles.

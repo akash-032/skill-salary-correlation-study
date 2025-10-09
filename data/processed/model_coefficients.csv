@@ -1,0 +1,255 @@
+Feature,Coefficient
+country_CL,6518818.696888096
+employee_residence_CL,6518818.696888095
+company_location_CL,6518818.696888095
+salary_currency_CLP,6518818.696888086
+salary_currency_JPY,5285595.02390103
+employee_residence_HU,3101819.34643179
+country_HU,3101819.3464317834
+salary_currency_HUF,3101819.3464317736
+job_title_Head of Machine Learning,-890346.4955356304
+job_title_Data Science Manager,-407563.18603677175
+job_title_Cloud Data Engineer,-370182.91727845534
+job_title_Head of Data Science,-358518.4308128122
+job_title_Lead Data Scientist,-357182.112554342
+job_title_ETL Developer,-350597.2445879625
+job_title_BI Data Analyst,-337140.6742201843
+job_title_Data Engineer,-333240.035685622
+job_title_Analytics Engineer,-331153.7884521517
+job_title_Principal Data Analyst,-329470.63987574866
+job_title_Machine Learning Developer,-327019.7302851542
+job_title_Data Science Engineer,-325471.2768811729
+job_title_Machine Learning Engineer,-324806.666279693
+job_title_Finance Data Analyst,-322817.5552948043
+job_title_Data Analyst,-322809.59709426644
+job_title_Data Architect,-322740.15375793126
+job_title_Data Analytics Manager,-322653.05852242734
+job_title_Lead Data Engineer,-322139.66096150724
+job_title_Financial Data Analyst,-321669.151396731
+job_title_Data Scientist,-319580.0817366506
+job_title_Director of Data Science,-319439.59218728554
+job_title_Head of Data,-316019.47030655714
+job_title_AI Scientist,-315158.8380476256
+job_title_Machine Learning Scientist,-315077.32173946826
+job_title_Computer Vision Engineer,-314775.3234568623
+salary_currency_INR,-309997.81493892847
+job_title_Principal Data Engineer,-308637.28409194393
+job_title_Applied Machine Learning Scientist,-304686.1564983099
+job_title_Data Analytics Engineer,-302896.28900154895
+job_title_Big Data Architect,-302704.798653023
+job_title_Data Engineering Manager,-299209.5574914068
+job_title_Research Scientist,-296806.33509733924
+job_title_Applied Data Scientist,-295065.92003950477
+job_title_Data Specialist,-294413.5118784759
+job_title_Director of Data Engineering,-294315.84989163245
+job_title_Computer Vision Software Engineer,-293359.92782459094
+job_title_Lead Data Analyst,-289315.2156032933
+job_title_Machine Learning Manager,-287949.05284288886
+job_title_Lead Machine Learning Engineer,-284374.81262241874
+job_title_Principal Data Scientist,-277129.62155188876
+company_location_CH,276960.790637283
+job_title_Data Analytics Lead,-274252.9995697081
+job_title_Data Science Consultant,-257294.43226384112
+job_title_Big Data Engineer,-244805.97719726895
+job_title_Business Data Analyst,-238348.9914350929
+job_title_Machine Learning Infrastructure Engineer,-226246.2486019246
+employment_type_FT,200146.78421328147
+employment_type_FL,200085.46777649707
+company_location_AS,192257.38638553137
+job_title_ML Engineer,182494.84910405072
+job_title_Marketing Data Analyst,-179592.20564496494
+salary_currency_PLN,161377.1984407045
+company_location_FR,134478.4921336158
+company_location_IT,125973.73362900845
+job_title_NLP Engineer,-121261.0394928403
+employment_type_PT,116868.0284583937
+company_location_CA,114061.26968265753
+country_CH,-109606.98509036159
+employee_residence_CH,-109606.98509035617
+salary_currency_CHF,-109606.98509035338
+company_location_LU,108033.24818552079
+company_location_VN,104090.64574142278
+company_location_PT,-100077.42230259624
+job_title_Staff Data Scientist,-97551.96544637338
+country_DK,94390.7131855625
+employee_residence_DK,94390.71318555686
+salary_currency_DKK,94390.71318554717
+company_location_NL,92616.86275030352
+company_location_RU,92485.59924637407
+company_location_US,90455.89652044282
+company_location_HN,-87792.26965857075
+country_HN,-87792.26965856958
+employee_residence_HN,-87792.26965856073
+country_LU,-86887.8064012781
+employee_residence_LU,-86887.80640127204
+company_location_PL,85525.86916653588
+company_location_DK,-85201.49245939686
+employee_residence_TN,84610.8129593563
+country_TN,84610.81295935519
+employee_residence_PL,-81371.44603056647
+country_PL,-81371.44603055908
+company_location_GB,81042.55305816134
+job_title_Product Data Analyst,-81041.7191621961
+country_CN,80748.86620504138
+employee_residence_CN,80748.86620503913
+company_location_HU,79583.55566406212
+company_location_AT,75615.17443673375
+company_location_IN,75494.66289485176
+country_GB,-75451.61816199361
+employee_residence_GB,-75451.61816192235
+country_FR,-73541.59414973459
+employee_residence_FR,-73541.59414972164
+company_location_DE,71682.67868654194
+country_HK,-71002.94990619477
+employee_residence_HK,-71002.94990618636
+salary_currency_MXN,71000.63567076685
+country_MX,71000.63567076527
+employee_residence_MX,71000.63567076417
+company_location_ES,67697.51604949842
+country_CA,-64365.52980892408
+employee_residence_CA,-64365.52980892104
+company_location_RO,-62927.99108250548
+country_VN,-62553.10002086694
+employee_residence_VN,-62553.10002085382
+employee_residence_PH,-62460.05501101976
+country_PH,-62460.05501101705
+employee_residence_RU,-60072.824473245986
+country_RU,-60072.82447324385
+employee_residence_BO,-59643.29933591699
+country_BO,-59643.29933590573
+country_DE,-56140.15364589152
+employee_residence_DE,-56140.15364588669
+country_BG,-53336.08748216863
+employee_residence_BG,-53336.08748216191
+employee_residence_IT,-52845.49497396806
+country_IT,-52845.49497396028
+employee_residence_AT,-52365.228986196045
+country_AT,-52365.228986190865
+country_US,-51872.550308604026
+employee_residence_US,-51872.5503085996
+company_location_MX,50822.945566554394
+employee_residence_IN,-49945.685593687114
+country_IN,-49945.68559367285
+country_PR,-49391.899909177715
+employee_residence_PR,-49391.89990917468
+country_RS,-48509.5901271036
+employee_residence_RS,-48509.59012710148
+company_location_CN,47004.14446067443
+employee_residence_MD,-46560.91494976361
+country_MD,-46560.914949758415
+company_location_MD,-46560.914949758415
+employee_residence_CZ,-46479.76757069527
+country_CZ,-46479.7675706939
+country_MY,-45033.61069996519
+employee_residence_MY,-45033.61069996369
+company_location_GR,43172.03746145454
+employee_residence_PT,-42575.93451668072
+country_PT,-42575.934516676934
+company_location_BR,40777.60213961869
+salary_currency_CNY,-40512.17328778462
+country_NL,-40233.19095952129
+employee_residence_NL,-40233.19095950172
+country_RO,-39818.26625597399
+employee_residence_RO,-39818.26625597221
+employee_residence_ES,-38971.85919858805
+country_ES,-38971.85919857987
+company_location_CZ,38131.045388664556
+employee_residence_JE,-33744.721744359995
+country_JE,-33744.72174435707
+employee_residence_GR,-33142.51365177188
+country_GR,-33142.5136517708
+salary_currency_CAD,-31227.94405408374
+employee_residence_DZ,30454.888506249925
+company_location_DZ,30454.88850624898
+country_DZ,30454.888506248506
+employee_residence_TR,30270.7833716881
+company_location_TR,30270.783371685015
+country_TR,30270.783371680067
+salary_currency_TRY,30270.783371669444
+salary_currency_GBP,29280.214003934117
+employee_residence_BR,-25177.288656143835
+country_BR,-25177.288656140532
+salary_currency_EUR,-22221.213158131548
+employee_residence_AR,-20177.69010420597
+country_AR,-20177.690104203808
+company_location_SG,20157.240761603167
+exp_bin_10+ years,19027.224167823733
+experience_level_EX,19027.22416782222
+experience_level_MI,18524.303129301756
+exp_bin_3-5 years,18524.303129280044
+has_javascript,-16644.028978681687
+company_location_IL,-16252.473335503251
+has_powerbi,-15405.35781521353
+employee_residence_PK,-15347.599276364868
+country_PK,-15347.599276359673
+has_aws,-14657.020210838964
+employee_residence_KE,14287.495388276366
+country_KE,14287.4953882743
+company_location_KE,14287.495388271993
+work_year,12375.485303620342
+salary_currency_USD,-12024.975552618329
+employee_residence_NZ,-11922.107419828602
+country_NZ,-11922.1074198254
+company_location_NZ,-11922.1074198254
+country_BE,-10876.300401514687
+company_location_BE,-10876.300401514454
+employee_residence_BE,-10876.300401510583
+company_location_IR,-10757.218579690656
+employee_residence_IR,-10757.218579687993
+country_IR,-10757.218579685417
+experience_level_SE,10394.616295216081
+exp_bin_6-10 years,10394.616295102227
+has_azure,9598.529869118822
+company_location_PK,-9252.771639286046
+has_tableau,-8877.603876150446
+has_java,-8822.758088263392
+company_location_AU,-8549.491366472314
+country_AU,-8549.491366467933
+employee_residence_AU,-8549.491366458053
+has_r,-8396.61757850324
+has_excel,-8385.356464752142
+company_size_S,8340.21599119564
+industry_S,8340.167856066024
+company_size_M,7484.36157682765
+industry_M,7484.350636235123
+has_python,7359.77339455398
+company_location_MY,-6413.411114205635
+country_IQ,5537.6017064294865
+employee_residence_IQ,5537.601706428395
+company_location_IQ,5537.6017064237385
+company_location_UA,5200.7188886923395
+country_UA,5200.7188886923395
+employee_residence_UA,5200.718888689837
+company_location_EE,-4181.2870517960255
+country_EE,-4181.287051791762
+employee_residence_EE,-4181.287051787745
+country_SG,3904.7674261036736
+employee_residence_SG,3904.7674260994245
+salary_currency_SGD,3904.767426098071
+employee_residence_JP,-3433.884313653165
+country_JP,-3433.8843136462383
+company_location_MT,-3204.071055817374
+country_MT,-3204.071055815468
+employee_residence_MT,-3204.071055812092
+company_location_JP,2979.5268005460966
+country_CO,-2928.343016858751
+company_location_CO,-2928.3430168575433
+employee_residence_CO,-2928.3430168541527
+salary_currency_BRL,2894.282713827677
+employee_residence_NG,1757.5053150052408
+country_NG,1757.5053150044114
+company_location_NG,1757.5053150039457
+employee_residence_SI,-1495.7469390042024
+country_SI,-1495.7469389968974
+company_location_SI,-1495.7469389955513
+has_sql,1286.6872968176613
+country_IE,978.9684235733876
+employee_residence_IE,978.9684235730238
+company_location_IE,978.9684235725799
+company_location_HR,-710.3095243680727
+country_HR,-710.3095243677235
+employee_residence_HR,-710.3095243675052
+remote_ratio,-106.12237902195193
+Unnamed: 0,-38.11980069236597
+salary_in_usd,0.7889385517919436
+salary,0.14119270956143737

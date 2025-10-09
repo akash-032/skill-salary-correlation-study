@@ -1,0 +1,171 @@
+Project 3: Skill–Salary Correlation Study — Code-Based Status Report
+
+Scope of Review (Code Only)
+- Reviewed Python source and dashboard code: src/data_preparation.py, dashboard/app.py, dashboard/run_dashboard.py
+- Considered data artifacts present in data/raw and data/processed to infer pipeline execution
+- Considered requirements.txt for environment readiness
+- Excluded README contents by request; did not rely on any README text
+- Did not open notebook internals; status is inferred from code and outputs
+
+Codebase Components Considered
+1) Data Preparation Pipeline (src/data_preparation.py)
+   - Data acquisition helpers:
+     - Kaggle API download utility with credential guidance and unzip handling
+     - GitHub fallback fetch for a public ds_salaries.csv
+     - Synthetic data generator as last-resort fallback (100-row sample with realistic distributions)
+   - Data cleaning and feature engineering:
+     - Salary normalization to USD using either (salary + salary_currency) via mapping or direct salary_in_usd fallback; synthetic salaries if absent
+     - Skill signals: creates binary “has_<skill>” columns from a normalized skills text field if present; otherwise probabilistic synthetic assignment for top/common skills
+     - Experience features: maps experience_level to bins, or bins experience_years; otherwise generates synthetic years and bins
+     - Job title, industry, country: present-logic with proxy fallbacks and synthetic categories when missing
+   - Aggregations:
+     - Per-skill salary comparisons (mean with vs without, absolute and percentage differences, counts)
+     - Skill combination pairs (top-frequency skills only, min count threshold, mean/median salary)
+   - Outputs:
+     - Writes processed_salary_data.csv, skill_salary_analysis.csv, skill_combinations_analysis.csv to data/processed/
+     - Console progress messaging
+
+2) Interactive Dashboard (dashboard/app.py)
+   - Data loading:
+     - Attempts to load processed CSVs; otherwise builds a compact synthetic sample for demo
+   - UI and filters:
+     - Filters for Skills, Job Title, Industry, Country; Apply button to trigger updates
+   - Metrics:
+     - Average Salary, Top Paying Skill (based on mean salary among profiles with skill)
+     - Experience Premium: simple univariate LinearRegression on experience_years → salary_usd (coefficient scaled as per-year premium)
+     - Sample size
+   - Visualizations:
+     - Average Salary by Skill (bar; currency formatting, count in hover)
+     - Salary vs Experience (scatter with OLS trendline)
+     - Skill vs Experience vs Salary heatmap (mean salary annotations)
+     - Top Paying Skill Combinations (bubble; count vs mean salary)
+     - Skill Correlation Matrix (binary skill columns correlation)
+   - Insights Rendering:
+     - Dynamic insights list generated from current filtered data (top skill, best combo, experience effect)
+     - Key Insights cards with Top 5 Skills, Best Combinations, Career Recommendations (templated, not model-driven)
+   - Styling:
+     - Custom CSS embedded via app.index_string; responsive layout
+
+3) Dashboard Runner (dashboard/run_dashboard.py)
+   - On launch: checks for processed data; if absent, runs src.data_preparation.main() to generate it, then starts the app
+
+4) Environment (requirements.txt)
+   - Contains pandas, numpy, matplotlib, seaborn, scikit-learn, plotly, dash, kaggle, requests, statsmodels, etc. — suitable for pipeline + dashboard
+
+Artifacts Present (Evidence of Execution)
+- data/raw/sample_ds_salaries.csv exists
+- data/processed/ contains:
+  - processed_salary_data.csv
+  - skill_salary_analysis.csv
+  - skill_combinations_analysis.csv
+
+Status vs Project Tasks (Code-Derived)
+
+Step 1 — Data Cleaning & Preparation
+STATUS: Completed (code + outputs present)
+- Salary standardization to a single currency (USD) with mapping and fallback
+- Text normalization for skills (lowercasing; regex word boundaries)
+- Binary columns for a defined set of top/common skills (extracted if skills column exists; otherwise synthesized)
+- Experience binning from experience_level or experience_years, with synthetic fallback
+- Job Title, Industry, and Country ensured via proxy/synthetic logic
+- Outputs persisted to data/processed/
+Gaps/Notes:
+- Currency mapping uses static example rates; no dynamic FX resolution
+- Skill parsing relies on a basic regex over a single skills text column; no advanced NLP or skill taxonomy
+
+Step 2 — Exploratory Analysis
+STATUS: Completed (interactive via dashboard)
+- Mean salary by skill implemented (bar)
+- Salary distribution vs experience implemented (scatter with trendline)
+- Skill vs experience vs salary represented as a heatmap with annotations
+- Identification of top-paying skill combinations via precomputed combinations and bubble chart
+Gaps/Notes:
+- Distribution plots (e.g., hist/violin) per experience level are not separately implemented; proxy is scatter + trendline
+- No static figure exports; analysis is interactive only
+
+Step 3 — Statistical Modelling
+STATUS: Partially Completed
+- Implemented: simple univariate regression of salary_usd ~ experience_years to estimate per-year premium (in-dashboard)
+- Missing per spec:
+  - Multivariate model estimating Salary = β0 + β1(Skills) + β2(Experience) + β3(Industry)
+  - Categorical encoding for skills/industry in the model input
+  - Model metrics reporting (R²) and coefficient/feature-importance exposition
+  - Persisted model outputs or a reproducible modelling section in code (outside dashboard callback)
+
+Step 4 — Visualization & Insights
+STATUS: Completed (interactive), Missing Static Exports
+- Required visuals exist in dashboard with responsive styling
+- Dynamic insights and Top-N listings generated from filtered data
+- Missing:
+  - Export of charts to reports/figures/ as publishable PNG/SVG/PDF
+  - A code path to compile a static insights summary outside the dashboard UI
+
+Step 5 — Career Recommendations
+STATUS: Partially Completed
+- Present: generic tiered recommendations (early/mid/senior) rendered in dashboard
+- Missing:
+  - Data-driven recommendations tied to actual model coefficients and effect sizes
+  - Segmented recommendations by role/industry/experience bands derived from analysis
+
+Deliverables for Publication (Code/Artifacts Perspective)
+STATUS: Partially Completed
+- Graphs/Dashboards: Implemented (interactive dashboard operational)
+- Notebook/Dataset Link: Notebook exists; dataset present; linkage not codified in code outputs
+- Top 5 Insights: Generated in dashboard UI; not exported to a static text artifact
+- Project Summary (200–400 words): Not present in code/artifacts
+- Tags: Not present in code/artifacts
+- Static Figures: reports/figures/ is empty
+
+What’s Done (Code Evidence)
+- Data preparation pipeline with robust fallbacks; generates processed datasets
+- Skill feature engineering and experience binning
+- Per-skill and pairwise skill-combination analytics
+- Interactive dashboard with filters, metrics, visuals, correlation, and dynamic insights
+- Launcher that auto-runs data prep if processed files are missing
+- Environment specification suitable to execute pipeline and dashboard
+
+What’s Left (To Meet Full Spec)
+1) Modelling & Metrics
+   - Implement multivariate regression: salary_usd ~ encoded(top skills) + experience (years/bins) + industry (dummies)
+   - Compute and surface R²; present coefficients/feature importances with confidence intervals if feasible
+   - Optionally save model outputs and a compact modelling summary to data/processed/ or reports/
+
+2) Static Reporting Assets
+   - Export key charts (bar, scatter, heatmap, combinations, correlation) to reports/figures/
+   - Auto-generate a “Top 5 Insights” text artifact with numeric evidence (e.g., percentage lift vs baseline)
+   - Create a concise project summary (200–400 words) text artifact for publication
+   - Add dataset provenance/links and transparency section (code-driven links to data and notebook)
+
+3) Recommendations (Data-Driven)
+   - Tie recommendations to actual findings: e.g., “Python + SQL + Tableau associates with +X% salary vs baseline in Technology for 3–5 yrs experience”
+   - Provide role-/industry-specific and experience-segmented guidance derived from model coefficients
+
+4) Robustness & Reproducibility
+   - Replace static FX with a reproducible conversion approach or standardize to source currency for relative comparisons
+   - Enhance skill extraction (normalize aliases, map versions, handle multi-token skills like “deep learning”, cloud certs)
+   - Parameterize top-skill selection and combination thresholds; document seeds for synthetic fallbacks
+   - Optional: write a slim CLI to run prep → model → export in one command
+
+5) Optional Enhancements
+   - Add distribution visuals (box/violin by experience level or role)
+   - Add uncertainty bands to trendlines; bootstrap CIs on means
+   - Add time-based analysis if datasets include years; trend of skill ROI
+
+Risks & Assumptions
+- Current insights may be influenced by synthetic fallbacks if raw datasets are missing or incomplete
+- Static FX factors can bias cross-currency comparisons
+- Binary skill features from naïve regex may under/over-detect skills without a controlled taxonomy
+
+Actionable Checklist (Code-Oriented)
+- [ ] Fit multivariate regression with encoded skills and industry; compute R² and coefficients
+- [ ] Surface model metrics/coefficients in a dedicated module or notebook section; save summary
+- [ ] Export all dashboard charts to reports/figures/ as static images for publication
+- [ ] Generate a static “Top 5 Insights” text file with numeric lifts and sample sizes
+- [ ] Create a project_summary.txt (200–400 words) for publication
+- [ ] Add dataset provenance (links/identifiers) as a code-generated artifact
+- [ ] Improve skill parsing/normalization; handle common aliases and multi-word skills
+- [ ] Replace FX mapping with a controlled, documented conversion or stick to salary_in_usd
+- [ ] Optional: add role-/industry-segmented recommendations derived from model outputs
+
+End of report.
+

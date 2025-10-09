@@ -1,0 +1,13 @@
+# Skill-Salary Correlation Study
+
+## Project Summary
+
+This data-driven analysis explores the relationship between technical skills, experience levels, and salary outcomes in the data science and technology industry. Using regression modeling and statistical analysis, we identified which skills and combinations yield the highest financial returns across different experience levels and industry sectors.
+
+Our multivariate regression model quantifies the precise salary impact of specific skills while controlling for experience and industry factors. The interactive dashboard provides filtering capabilities to explore salary trends by skill, experience level, job title, and industry.
+
+Key findings include the identification of high-value skill combinations, the quantification of experience premiums across different career stages, and industry-specific salary insights. The correlation analysis reveals which skills tend to cluster together in the job market, helping professionals make strategic upskilling decisions.
+
+The project combines rigorous statistical modeling with interactive data visualization to provide actionable career insights. The recommendations are tailored to different experience levels, offering guidance for early-career professionals looking to maximize salary growth, mid-career specialists considering skill pivots, and senior practitioners optimizing their expertise portfolio.
+
+This analysis can help professionals prioritize learning paths, assist hiring managers in competitive compensation planning, and provide educators with insights into high-demand skill combinations for curriculum development.
