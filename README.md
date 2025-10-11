@@ -1,75 +1,209 @@
-# Skill–Salary Correlation Study 
+# Skill–Salary Correlation Study
 
-Theme: Data for Career Intelligence
+A comprehensive data analysis project that examines the relationship between technical skills, experience levels, job roles, and industry sectors with salary outcomes. This repository provides a complete reproducible pipeline for data preparation, statistical modeling, report generation, and an interactive visualization dashboard built with Dash.
 
-Objective: Analyze real-world job and salary datasets to uncover how skills, experience, and education influence income levels across industries. Core question: Which skills deliver the highest return on investment in today’s job market?
+## Project Overview
+
+This project helps data professionals, hiring managers, and job seekers understand how different skills and factors influence compensation in the data science and technology fields. By analyzing real-world salary data, the project identifies which skills command higher salaries, how experience affects compensation, and which skill combinations are most valuable in the job market.
+
+### Highlights
+- **End-to-end pipeline**: raw data → processed features → multivariate model → figures/reports → dashboard
+- **Actionable outputs**: model coefficients, top skill combinations, insights, recommendations, and publication-ready charts
+- **Turnkey UX**: one-command starts for data prep, modeling, and dashboard (Windows friendly)
+- **Flexible data handling**: works with included sample data or your own dataset
 
 ## Project Structure
 
-- `notebooks/Skill_Salary_Correlation.ipynb` — end-to-end analysis (cleaning → EDA → modeling → insights)
-- `data/raw/` — put raw datasets here (CSV/XLSX from Kaggle, surveys, custom scrapes)
-- `data/processed/` — cleaned/standardized dataset exports
-- `reports/figures/` — generated graphs for publishing
-- `src/` — helper scripts (optional)
-- `requirements.txt` — Python dependencies
-- `dashboard/` — Dash app for interactive visualization
+```
+skill-salary-correlation-study/
+├── src/                      # Core project code
+│   ├── data_preparation.py   # Data processing pipeline
+│   └── model.py              # Statistical modeling and analysis
+├── dashboard/                # Interactive visualization dashboard
+│   ├── app.py                # Dash application UI components
+│   ├── run_dashboard.py      # Dashboard launcher with data preparation
+│   └── assets/               # Dashboard styling and static assets
+├── data/                     # Data storage
+│   ├── raw/                  # Input datasets (CSV format)
+│   └── processed/            # Generated analysis outputs
+├── reports/                  # Generated reports and visualizations
+│   └── figures/              # Generated charts and plots
+├── notebooks/                # Jupyter notebooks for exploration
+└── tests/                    # Testing framework
+```
 
-## Dataset Options
-Use any of the following (ensure columns: Job Title, Skills, Experience Level/Years, Salary, Industry/Country optional):
-- Kaggle: “Data Science Salaries 2024”, “Stack Overflow Developer Survey 2024”, “LinkedIn Job Postings Dataset”
-- Open sources: Glassdoor/AmbitionBox reports, AI-Jobs.net, Level.fyi
-- Custom: 50–100 manually collected postings
+### Key Components
+- `src/data_preparation.py`: Processes raw data, extracts features, and generates analysis datasets
+- `src/model.py`: Trains regression models, calculates coefficients, and generates insights and visualizations
+- `dashboard/app.py`: Interactive Dash application with filters, charts, and data exploration tools
+- `dashboard/run_dashboard.py`: Convenience launcher that prepares data if missing
+- `notebooks/Skill_Salary_Correlation.ipynb`: Exploratory data analysis workflow
+- `data/raw/`: Source datasets (CSV format) with sample data included
+- `data/processed/`: Generated outputs (processed CSVs, model files, coefficients)
+- `reports/`: Generated summaries, recommendations, and visualizations
+- `requirements.txt`: Python dependencies
+- `test_project.py`: End-to-end and component tests
+- `start_project.bat`: Windows helper script to activate virtual environment and list commands
 
-## Quickstart
+## Requirements
+- Python 3.10+ recommended
+- Windows, macOS, or Linux
+- Required packages: pandas, numpy, scikit-learn, matplotlib, seaborn, dash, plotly
 
-1) Create a Python env and install deps:
+### Installation
+
 ```bash
-python -m venv .venv && . .venv/Scripts/activate
+# Create and activate virtual environment
+python -m venv .venv
+
+# Windows PowerShell
+. .venv/Scripts/Activate.ps1
+# Windows Command Prompt
+.venv\Scripts\activate.bat
+# macOS/Linux
+source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-2) Place a dataset in `data/raw/` (CSV preferred). Example expected columns:
-- `job_title`, `skills` (comma-separated), `experience_years` or `experience_level`, `salary`, `currency` (or infer), `industry`, `country`
+## Data Sources
 
-3) Launch the notebook:
+### Included Sample Data
+The project includes sample data files in the `data/raw/` directory:
+- `ds_salaries.csv`: Primary dataset with salary and skill information
+- `sample_ds_salaries.csv`: Smaller sample for quick testing
+
+### Using Your Own Data
+You can use your own dataset by placing CSV files in the `data/raw/` directory. The data preparation pipeline is designed to handle various data formats and will automatically process the following columns:
+
+- **Required**: `salary_in_usd` or a combination of `salary` and `salary_currency`
+- **Recommended**: 
+  - `skills` columns (binary indicators for each skill)
+  - `experience_years` or `experience_level` 
+  - `job_title`, `industry`, `country`
+
+If any recommended columns are missing, the pipeline will generate synthetic data or derive values from other fields.
+
+### Automatic Data Acquisition
+If no raw data file exists, the pipeline will:
+1. Attempt to download from Kaggle (requires API token)
+2. Fall back to a GitHub mirror if Kaggle is unavailable
+3. Generate synthetic sample data as a last resort
+
+### Kaggle API Setup (Optional)
+To enable automatic downloads from Kaggle:
+1. Create an API token from Kaggle → Account → API → Create New Token
+2. Place the downloaded `kaggle.json` file at:
+   - Windows: `%USERPROFILE%\.kaggle\kaggle.json`
+   - macOS/Linux: `~/.kaggle/kaggle.json`
+3. The data preparation script will automatically use these credentials when needed
+
+## How to Run
+
+The project follows a three-step workflow: data preparation, modeling, and visualization. Each step can be run independently or in sequence.
+
+### 1) Data Preparation
+
+This step processes raw data and generates analysis datasets:
+
+**Outputs:**
+- `data/processed/processed_salary_data.csv` - Main processed dataset
+- `data/processed/skill_salary_analysis.csv` - Skill-specific salary analysis
+- `data/processed/skill_combinations_analysis.csv` - Analysis of skill combinations
+
+**Run with:**
 ```bash
-jupyter notebook notebooks/Skill_Salary_Correlation.ipynb
+python src/data_preparation.py
+# or
+python -m src.data_preparation
 ```
 
-### Optional: Kaggle Download (Windows)
-1) Generate `kaggle.json` from your Kaggle account (Account → API → Create New Token).
-2) Put it at `%USERPROFILE%\.kaggle\kaggle.json`.
-3) In the notebook, use the Kaggle section to run a download like:
-```python
-# Example
-# kaggle_download("arnabchaki/data-science-salaries-2023", filename_hint="Data_Science_Salaries_2023.csv")
-```
-4) Set the dataset filename for analysis:
-```powershell
-$env:RAW_DATA_FILE="Data_Science_Salaries_2023.csv"
+### 2) Model Training and Analysis
+
+This step builds regression models and generates reports and visualizations:
+
+**Outputs:**
+- `data/processed/salary_prediction_model.joblib` - Trained model file
+- `data/processed/model_coefficients.csv` - Model coefficients and impact values
+- `reports/model_summary.txt` - Statistical summary of model performance
+- `reports/top_5_insights.txt` - Key findings from the analysis
+- `reports/data_driven_recommendations.txt` - Actionable recommendations
+- `reports/figures/` - Generated charts and visualizations
+
+**Run with:**
+```bash
+python src/model.py
+# or
+python -m src.model
 ```
 
-## Run the Interactive Dashboard (Dash)
-1) Ensure processed CSVs exist by running the notebook to completion (generates files in `data/processed/`).
-2) Install dependencies (see Quickstart) and then:
+### 3) Interactive Dashboard
+
+The dashboard provides an interactive interface to explore the data and findings:
+
+**Option A** (recommended - automatically runs data preparation if needed):
+```bash
+python dashboard/run_dashboard.py
+```
+
+**Option B** (assumes processed data already exists):
 ```bash
 python dashboard/app.py
 ```
-3) Open your browser to `http://localhost:8050`.
 
-Filters available: Skill, Role, Industry, Country. Charts include:
-- Average Salary by Skill (bar)
-- Salary vs Experience (scatter with trend)
-- Skill vs Experience Heatmap (mean salary)
-- Top Paying Skill Clusters (bubble)
+Once running, open `http://127.0.0.1:8050/` in your web browser.
 
-## Deliverables
-- Project Summary (200–400 words)
-- Graphs/Dashboards showing skill–salary correlations
-- Notebook/Dataset link for transparency
-- Top 5 Insights (“Which skills pay the most and why”)
-- Tags: #CareerData #SkillAnalytics #SalaryInsights #DataScience
+**Dashboard Features:**
+- Interactive filters for skills, job titles, industries, and countries
+- Visualizations including:
+  - Average salary by skill
+  - Salary vs. experience trends
+  - Skill-experience heatmap
+  - Top skill combinations
+  - Correlation matrix
+- Responsive design for desktop and mobile viewing
+
+### Exploratory Analysis Notebook (Optional)
+
+For a more detailed exploration of the data:
+```bash
+jupyter notebook notebooks/Skill_Salary_Correlation.ipynb
+```
+Use for exploratory analysis and to inspect intermediate steps interactively.
+
+## Testing
+Quick run all tests:
+```bash
+python test_project.py
+```
+Tests cover:
+- Data preparation outputs and required columns (`has_python`, `has_sql`, `has_aws`, `salary_usd`, `exp_bin`)
+- Model training and metrics (prints R², RMSE, intercept and coefficients)
+- Dashboard file presence and import
+- Expected sample outputs in `data/processed/expected_*.csv`
+
+## Expected Outputs (samples in repo)
+- `data/processed/expected_processed_salary_data.csv`
+- `data/processed/expected_skill_salary_analysis.csv`
+- `data/processed/expected_skill_combinations_analysis.csv`
+- `data/processed/expected_model_coefficients.csv`
+
+Use these to validate your pipeline during development.
+
+## Troubleshooting
+- **Missing deps**: `pip install -r requirements.txt`
+- **No data found**: run `python src/data_preparation.py` or place a CSV in `data/raw/`
+- **Kaggle auth**: ensure `kaggle.json` is in the correct location and readable
+- **Dashboard port in use**: change `port=8050` in `dashboard/app.py` or `run_dashboard.py`
+- **Plots not generated**: ensure processed CSVs exist and `src/model.py` completed
+- **Windows venv**: if `activate` fails in PowerShell, try `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+
+## Contributing & Extending
+- Add additional skill extraction rules in `src/data_preparation.py`
+- Extend model feature engineering, regularization, or alternative models in `src/model.py`
+- Customize dashboard layout/styles in `dashboard/app.py` and `dashboard/assets/style.css`
 
 ## License
-For educational/portfolio use. Verify dataset licenses before publishing.
+For educational and portfolio use. Verify licenses of any external datasets before publishing or distribution.
 

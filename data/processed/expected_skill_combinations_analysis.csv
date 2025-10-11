@@ -1,0 +1,12 @@
+skills,mean_salary,median_salary,count
+Python + SQL,115000.0,110000.0,18
+Python + AWS,120000.0,120000.0,12
+SQL + AWS,120000.0,120000.0,10
+Python + Java,115000.0,115000.0,8
+Python + Tableau,120000.0,120000.0,8
+SQL + Java,115000.0,115000.0,6
+AWS + Java,120000.0,120000.0,6
+Python + R,140000.0,140000.0,6
+SQL + Tableau,120000.0,120000.0,6
+AWS + Tableau,120000.0,120000.0,5
+

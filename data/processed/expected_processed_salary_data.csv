@@ -1,0 +1,22 @@
+job_title,experience_level,employment_type,salary_in_usd,employee_residence,remote_ratio,company_location,company_size,salary_usd,has_python,has_sql,has_r,has_java,has_javascript,has_tableau,has_excel,has_powerbi,has_aws,has_azure,has_gcp,exp_bin
+Data Analyst,EN,FT,65000,US,100,US,M,65000,1,1,0,0,0,1,1,0,0,0,0,0-2 years
+Data Scientist,MI,FT,95000,US,50,US,L,95000,1,1,1,0,0,0,1,1,1,0,0,3-5 years
+Machine Learning Engineer,SE,FT,140000,US,0,US,L,140000,1,0,0,1,1,0,0,0,1,1,0,6-10 years
+Lead Data Scientist,EX,FT,180000,US,100,US,L,180000,1,1,1,0,0,1,0,1,1,1,1,10+ years
+Data Engineer,EN,FT,70000,US,50,US,S,70000,1,1,0,1,0,0,0,0,1,0,0,0-2 years
+Data Scientist,MI,FT,105000,US,0,US,M,105000,1,1,1,0,0,1,1,0,1,0,0,3-5 years
+Big Data Engineer,SE,FT,130000,US,100,US,L,130000,1,1,0,1,0,0,0,0,1,1,1,6-10 years
+Data Analyst,MI,FT,80000,US,50,US,S,80000,1,1,0,0,0,1,1,0,0,0,0,3-5 years
+Machine Learning Scientist,SE,FT,150000,US,0,US,L,150000,1,0,1,0,1,0,0,1,1,1,0,6-10 years
+Data Analyst,EN,FT,60000,US,100,US,M,60000,1,1,0,0,0,1,1,0,0,0,0,0-2 years
+Data Engineer,MI,FT,90000,US,50,US,M,90000,1,1,0,1,0,0,0,0,1,0,0,3-5 years
+Lead Data Engineer,SE,FT,160000,US,100,US,L,160000,1,1,0,1,0,0,0,1,1,1,1,6-10 years
+Lead Data Scientist,EX,FT,200000,US,0,US,L,200000,1,1,1,0,0,1,0,1,1,1,1,10+ years
+Data Scientist,MI,FT,110000,US,50,US,L,110000,1,1,1,0,0,1,1,0,1,0,0,3-5 years
+Data Analyst,EN,FT,55000,US,0,US,S,55000,1,1,0,0,0,1,1,0,0,0,0,0-2 years
+Machine Learning Engineer,SE,FT,135000,US,100,US,M,135000,1,0,0,1,1,0,0,0,1,1,0,6-10 years
+Data Engineer,MI,FT,85000,US,50,US,S,85000,1,1,0,1,0,0,0,0,1,0,0,3-5 years
+Big Data Engineer,SE,FT,125000,US,0,US,L,125000,1,1,0,1,0,0,0,0,1,1,1,6-10 years
+Lead Data Scientist,EX,FT,190000,US,100,US,L,190000,1,1,1,0,0,1,0,1,1,1,1,10+ years
+Data Scientist,MI,FT,100000,US,50,US,M,100000,1,1,1,0,0,1,1,0,1,0,0,3-5 years
+

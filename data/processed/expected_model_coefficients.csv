@@ -1,0 +1,25 @@
+Feature,Coefficient
+has_powerbi,25000.0
+has_gcp,20000.0
+has_r,15000.0
+has_azure,10000.0
+has_javascript,5000.0
+has_aws,3000.0
+has_tableau,2000.0
+has_java,1000.0
+has_python,500.0
+has_sql,250.0
+has_excel,100.0
+exp_bin_10+ years,50000.0
+exp_bin_6-10 years,30000.0
+exp_bin_3-5 years,15000.0
+job_title_Lead Data Scientist,40000.0
+job_title_Machine Learning Engineer,25000.0
+job_title_Lead Data Engineer,20000.0
+job_title_Big Data Engineer,15000.0
+job_title_Machine Learning Scientist,10000.0
+job_title_Data Scientist,5000.0
+company_size_L,10000.0
+company_size_M,5000.0
+remote_ratio,50.0
+
